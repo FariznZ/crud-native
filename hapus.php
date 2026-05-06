@@ -1,6 +1,12 @@
-<?php 
-$id =filter_var($_GET['id'], FILTER_VALIDATE_INT);
-$stmt =$conn->prepare("DELETE FROM tb_absensi WHERE id=?");
-$stmt->bind_param("i",$id);
-$stmt->execute();
-header("Location: index.php");exit;
+<?php
+require_once'config/koneksi.php';
+
+$id=$_GET['id'];
+
+$query="DELETE FROM tb_absensi WHERE id='$id'";
+
+if ($conn->query($query)) {
+header("Location: index.php");
+}else {
+echo"Gagal hapus";
+}

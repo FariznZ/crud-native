@@ -111,7 +111,7 @@ if (!$result) {
     <tr>
       <th>No</th>
       <th>Nama Siswa</th>
-      <th>Status</th>
+      <th>keterangan</th>
       <th>Tanggal</th>
       <th>Aksi</th>
     </tr>
@@ -121,10 +121,10 @@ if (!$result) {
       <tr>
         <td><?= $no++; ?></td>
         <td><?= htmlspecialchars($row['nama_siswa']); ?></td>
-        <td><?= htmlspecialchars($row['status']); ?></td>
+        <td><?= htmlspecialchars($row['keterangan']); ?></td>
         <td><?= htmlspecialchars($row['tanggal']); ?></td>
         <td class="aksi">
-          <a href="edit.php?id=<?= $row['id']; ?>" class="edit">Edit</a>
+        <a href="edit.php?id=<?= $row['id']; ?>" class="edit">edit</a>
           <a href="hapus.php?id=<?= $row['id']; ?>"
              class="hapus"
              onclick="return confirm('Yakin ingin menghapus data ini?')">
